@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 LANG = 0
-EPS = False
+IMG = 1 # 0:png 1:pdf, 2:eps(no transparency)
 
 # 1. Kozmológiai és kalibrált téregyenlet paraméterek
 H0 = 70.0               # km/s/Mpc
@@ -137,9 +137,12 @@ ax2.legend(fontsize=8.5, loc='upper left')
 
 plt.tight_layout()
 txt = ["en","hu"]
-if EPS :
+if IMG == 2 :
     fig.savefig(f"cosmic_web_growth2_{txt[LANG]}.eps", format="eps", bbox_inches="tight")
     print(f"\nÁbra elmentve: cosmic_web_growth2_{txt[LANG]}.eps")
+elif IMG == 1 :
+    fig.savefig(f"cosmic_web_growth2_{txt[LANG]}.pdf", format="pdf", bbox_inches="tight")
+    print(f"\nÁbra elmentve: cosmic_web_growth2_{txt[LANG]}.pdf")
 else :
     fig.savefig(f"cosmic_web_growth2_{txt[LANG]}.png", dpi=300)
     print(f"\nÁbra elmentve: cosmic_web_growth2_{txt[LANG]}.png")

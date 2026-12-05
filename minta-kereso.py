@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 df = pd.read_csv("osszesitett_sebesseg_profilok.csv")
 LANG = 0
-EPS = False
+IMG = 1 # 0:png 1:pdf, 2:eps(no transparency)
 
 # Külső gyűrűk (6-8.) metrikáinak kiszámítása minden galaxisra
 records = []
@@ -118,9 +118,13 @@ for ax, (cim, item) in zip(axes_flat, kivalasztottak):
     ax.legend(fontsize=8.5, loc='lower right')
 
 plt.tight_layout()
-if EPS :
+if IMG == 2 :
     txt = ["f03a.eps","f03b.eps"]
     fig.savefig(txt[LANG], format="eps", bbox_inches="tight")
+    print(f"\nEsettanulmányi ábra elmentve: {txt[LANG]}")
+elif IMG == 1 :
+    txt = ["case_studies_en.pdf","case_studies_hu.pdf"]
+    fig.savefig(txt[LANG], format="pdf", bbox_inches="tight")
     print(f"\nEsettanulmányi ábra elmentve: {txt[LANG]}")
 else :
     txt = ["case_studies_en.png","case_studies_hu.png"]

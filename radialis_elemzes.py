@@ -7,7 +7,7 @@ BETA_W = 0.400
 R_REF_FIX = 2.0
 
 LANG = 0
-EPS = False
+IMG = 1 # 0:png 1:pdf, 2:eps(no transparency)
 
 df = pd.read_csv("osszesitett_sebesseg_profilok.csv")
 spiral = df[df['kategoria'].str.contains('Spirál', na=False)].copy()
@@ -184,9 +184,12 @@ if LANG == 0 :
     ax.legend()
 
     plt.tight_layout()
-    if EPS :
+    if IMG == 2 :
         fig.savefig("f02a.eps", format="eps", bbox_inches="tight")
         print("\nSugárirányú elemző ábra elmentve: f02a.eps")
+    elif IMG == 1 :
+        fig.savefig("radial_profiles_en.pdf", format="pdf", bbox_inches="tight")
+        print("\nSugárirányú elemző ábra elmentve: radial_profiles_en.pdf")
     else :
         fig.savefig("radial_profiles_en.png.png", dpi=300)
         print("\nSugárirányú elemző ábra elmentve: radial_profiles_en.png")
@@ -240,10 +243,13 @@ if LANG == 1 :
     ax.legend()
 
     plt.tight_layout()
-    if EPS :
+    if IMG == 2 :
         fig.savefig("f02b.eps", format="eps", bbox_inches="tight")
         print("\nSugárirányú elemző ábra elmentve: f02b.eps")
+    elif IMG == 1 :
+        fig.savefig("radial_profiles_hu.pdf", format="pdf", bbox_inches="tight")
+        print("\nSugárirányú elemző ábra elmentve: radial_profiles_hu.pdf")
     else :
-        fig.savefig("radial_profiles_hu.png.png", dpi=300)
+        fig.savefig("radial_profiles_hu.png", dpi=300)
         print("\nSugárirányú elemző ábra elmentve: radial_profiles_hu.png")
     

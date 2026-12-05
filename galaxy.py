@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 
 LANG = 0 
+IMG = 0 # 0:png 1:pdf, 2:eps(no transparency)
 
 # Indexkonstansok a FITS csatornákhoz
 IDX0 = 0

@@ -6,7 +6,7 @@ df = pd.read_csv("osszesitett_sebesseg_profilok.csv")
 print(f"\nBetöltött galaxisok összesen: {len(df)} db")
 
 LANG = 0
-EPS = False
+IMG = 1 # 0:png 1:pdf, 2:eps(no transparency)
 
 spiral = df[df['kategoria'].str.contains('Spirál', na=False)].copy()
 elliptikus = df[df['kategoria'].str.contains('Elliptikus', na=False)].copy()
@@ -181,9 +181,13 @@ if len(ossz_tiszta) > 1:
     ax.legend(fontsize=8.5)
 
     plt.tight_layout()
-    if EPS :
+    if IMG == 2 :
         txt = ["f01a.eps","f01b.eps"]
         fig.savefig(txt[LANG], format="eps", bbox_inches="tight")
+        print(f"\nStatisztikai ábra elmentve: {txt[LANG]}")
+    elif IMG == 1 :
+        txt = ["model_statistics_en.pdf","model_statistics_hu.pdf"]
+        fig.savefig(txt[LANG], format="pdf", bbox_inches="tight")
         print(f"\nStatisztikai ábra elmentve: {txt[LANG]}")
     else :
         txt = ["model_statistics_en.png","model_statistics_hu.png"]

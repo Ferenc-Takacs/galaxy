@@ -2,6 +2,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+IMG = 0 # 0:png 1:pdf, 2:eps(no transparency)
+
 R_REF = 2.0  # A belső magsugár referenciaértéke (kpc)
 
 # 1. CSV betöltése
